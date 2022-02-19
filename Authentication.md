@@ -106,3 +106,5 @@ It is wired up at dependency injection level, like with [IdentityModel](https://
 services.AddHttpClient<ITypedClient, TypedClient>()
     .AddClientAccessTokenHandler();
 ```
+
+If you use this approach - do not set any AuthenticationType in configuration (External will require method to exist - see above).
