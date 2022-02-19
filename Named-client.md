@@ -43,8 +43,8 @@ This would allow you to replace your API client with mocks in unit tests.
 ```c#
 public class NamedClient : AbstractRestClient, INamedClient
 {
-    // Constructor expecting HttpClient instance. For settings use your settings class (described in chapter above).
-    public NamedClient(HttpClient httpClient, ClientSettings settings, ILogger<NamedClient> logger) : base(httpClient, settings, logger)
+    // Constructor expecting HttpClientFactory instance. For settings use your settings class (described in chapter above).
+    public NamedClient(IHttpClientFactory httpClientFactory, ClientSettings settings, ILogger<NamedClient> logger) : base(httpClientFactory, settings, logger)
     { }
 
     public async Task MyMethod()
@@ -100,8 +100,8 @@ If you are not into abstracting it for unit-testing you can create client class 
 ```c#
 public class NamedClient : AbstractRestClient
 {
-    // Constructor expecting HttpClient instance. For settings use your settings class (described in chapter above).
-    public NamedClient(HttpClient httpClient, ClientSettings settings, ILogger<NamedClient> logger) : base(httpClient, settings, logger)
+    // Constructor expecting HttpClientFactory instance. For settings use your settings class (described in chapter above).
+    public NamedClient(IHttpClientFactory httpClient, ClientSettings settings, ILogger<NamedClient> logger) : base(httpClientFactory, settings, logger)
     { }
 }
 ```
