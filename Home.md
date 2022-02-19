@@ -1,7 +1,7 @@
 Since .Net Core 3, Microsoft changed the way how .Net code can access and use HTTP based APIs (Services) exposing data as JSON contracts.
 You can read more details in [official documenatation](https://docs.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests) or check [this blog](https://www.assemblyai.com/blog/getting-started-with-httpclientfactory-in-c-sharp-and-net-5/) on these features.
 
-Still - plain HttpClient is demanding quite a boilerplate code to write. Thus - this repository and related NuGet package helps to get extension methods and setup around it for easier usage patterns.
+Still - plain HttpClient is demanding quite a boilerplate code to write (setting up HttpRequest, serializing, deserializing etc.). Thus - this repository and related NuGet package helps to get extension methods and setup around it for easier usage patterns.
 
 Package is capable of working in all three usage scenarios - simple Factory approach, Named factory approach and Typed client approach. Just use appropriate constructor and configuration for each approach - see separate Wiki pages how to use it in each scenatios.
 
