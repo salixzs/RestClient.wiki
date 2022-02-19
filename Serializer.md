@@ -14,7 +14,12 @@ and then use extended constructor on your rest client class:
 ```C#
 ublic class TypedClient : AbstractRestClient
 {
-    public TypedClient(HttpClient httpClient, ClientSettings settings, ILogger<TypedClientTextJsonSerializer> logger, IObjectSerializer serializer) : base(httpClient, settings, logger, serializer)
+    public TypedClient(
+            HttpClient httpClient, 
+            ClientSettings settings,
+            ILogger<TypedClient> logger,
+            IObjectSerializer serializer)
+        : base(httpClient, settings, logger, serializer)
     { }
 }
 ```
