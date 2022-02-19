@@ -76,10 +76,10 @@ In any other class, where you need access to API, just inject `ITypedClient` int
 public class BusinessLogic
 {
     // holder to typed client instance
-    private readonly TypedClient _client;
+    private readonly ITypedClient _client;
 
     // Constructor
-    public BusinessLogic(TypedClient client) => _client = client;
+    public BusinessLogic(ITypedClient client) => _client = client;
 
     // Your business logic method
     public async Task<double> GetPrice(int carId)
