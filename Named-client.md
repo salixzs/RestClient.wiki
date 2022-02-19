@@ -101,7 +101,7 @@ If you are not into abstracting it for unit-testing you can create client class 
 public class NamedClient : AbstractRestClient
 {
     // Constructor expecting HttpClientFactory instance. For settings use your settings class (described in chapter above).
-    public NamedClient(IHttpClientFactory httpClient, ClientSettings settings, ILogger<NamedClient> logger) : base(httpClientFactory, settings, logger)
+    public NamedClient(IHttpClientFactory httpClientfactory, ClientSettings settings, ILogger<NamedClient> logger) : base(httpClientFactory, settings, logger)
     { }
 }
 ```
