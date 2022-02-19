@@ -92,7 +92,7 @@ public class TypedClient : AbstractRestClient, ITypedClient
     protected override (string Key, string Value) GetAuthenticationKeyValue()
     {
         string token = _authToken.GetToken();
-        new("Bearer", token); // Here first item is token key
+        return new("Bearer", token); // Here first item is token key
     }
 }
 ```
