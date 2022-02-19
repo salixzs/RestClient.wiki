@@ -96,3 +96,13 @@ public class TypedClient : AbstractRestClient, ITypedClient
     }
 }
 ```
+
+# Completely external way
+
+There is approaches with delegating handlers to HttpClient registration itself, which intercepts calls and adds authentication information to them.
+It is wired up at dependency injection level, like with [IdentityModel](https://identitymodel.readthedocs.io/en/latest/aspnetcore/worker.html):
+
+```C#
+services.AddHttpClient<ITypedClient, TypedClient>()
+    .AddClientAccessTokenHandler();
+```
