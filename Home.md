@@ -16,3 +16,5 @@ Upon any problems with service call (work endpoint, wrong verb, wrong request/re
 There is also built-in timer to get entire call execution time, which you can read right after call and append it to some monitoring service.
 
 Package takes ILogger instance and does extensive (Verbose) logging on all internal steps performed by it, Debug level logs for few general happenings, which can be used during application development to quickly understand what and where goes wrong.
+
+**NOTE:** Package embraces NULLABLE reference types.
