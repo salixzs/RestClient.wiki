@@ -76,7 +76,7 @@ If you want to use `Microsoft.Extensions.Configuration` to read this object from
 }
 ```
 
-Addition to that you must override method in RestClient base class to retrieve token from outside.
+Addition to that you must override one of protected methods (sync or async) in RestClient base class to retrieve token from outside.
 
 ```C#
 public class TypedClient : AbstractRestClient, ITypedClient
@@ -88,11 +88,20 @@ public class TypedClient : AbstractRestClient, ITypedClient
         => _authToken = authToken;
 
 
-    // Overriding method to get Key-Value
+    // Overriding method to get Key-Value - sync method
     protected override (string Key, string Value) GetAuthenticationKeyValue()
     {
         string token = _authToken.GetToken();
-        return new("Bearer", token); // Here first item is token key
+        return new("Bearer", token);
+    }
+
+    // ------ OR ------
+
+    // Overriding method to get Key-Value - async method
+    protected override async Task<(string Key, string Value)> GetAuthenticationKeyValueAsync()
+    {
+        string token = await _authToken.GetTokenAsync();
+        return new("Bearer", token);
     }
 }
 ```
