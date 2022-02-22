@@ -88,7 +88,7 @@ public class BusinessLogic
     public async Task<double> GetPrice(int carId)
     {
         await _client.MyMethod();
-        return await _client.GetAsync<double>("/api/cars/{id}/price", new { id = carId });
+        return await _client.GetAsync<double>("/api/cars/{id}/price", new PathParameters("id", carId));
     }
 }
 ```
@@ -132,7 +132,7 @@ public class BusinessLogic
     // Your business logic method
     public async Task<double> GetPrice(int carId)
     {
-        return await _client.GetAsync<double>("/api/cars/{id}/price", new { id = carId });
+        return await _client.GetAsync<double>("/api/cars/{id}/price", new PathParameters("id", carId));
     }
 }
 ```
