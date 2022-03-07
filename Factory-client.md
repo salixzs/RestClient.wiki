@@ -1,4 +1,4 @@
-Named clients similar to factory clients, but they use named pool of HttpClient instances issued by named IHttpClientFactory. This approach may separate several API clients from one-another, if you have more than one. The same can do also typed clients, which to me is better option to pursue.
+Factory clients are usually used when you have only one external API to call, so everything is handled by one registered IHttpClientFactory.
 
 # Configuration
 
