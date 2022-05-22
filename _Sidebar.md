@@ -5,4 +5,5 @@
   * [Factory](Factory-client)
 * [Authentication](Authentication)
 * [Headers (to requests)](Request-Headers)
+* [Interception methods](Interception-methods)
 * [Serializer change](Serializer)
